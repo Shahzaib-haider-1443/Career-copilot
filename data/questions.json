@@ -1,0 +1,287 @@
+{
+ "general": [
+  {
+   "q": "Tell me about yourself.",
+   "k": [
+    "student",
+    "project",
+    "skill",
+    "learn",
+    "degree",
+    "experience"
+   ]
+  },
+  {
+   "q": "Why do you want this job?",
+   "k": [
+    "learn",
+    "grow",
+    "team",
+    "skills",
+    "company",
+    "contribute"
+   ]
+  },
+  {
+   "q": "Describe a difficult problem you solved and how.",
+   "k": [
+    "problem",
+    "solution",
+    "tried",
+    "tested",
+    "result",
+    "learned"
+   ]
+  },
+  {
+   "q": "Tell me about a time you worked in a team.",
+   "k": [
+    "team",
+    "role",
+    "communication",
+    "deadline",
+    "result",
+    "helped"
+   ]
+  },
+  {
+   "q": "Where do you see yourself in three years?",
+   "k": [
+    "learn",
+    "senior",
+    "responsibility",
+    "skills",
+    "grow",
+    "lead"
+   ]
+  }
+ ],
+ "python": [
+  {
+   "q": "What is the difference between a list and a tuple in Python?",
+   "k": [
+    "mutable",
+    "immutable",
+    "list",
+    "tuple",
+    "change",
+    "faster"
+   ]
+  },
+  {
+   "q": "What are decorators in Python?",
+   "k": [
+    "function",
+    "wrap",
+    "another",
+    "behaviour",
+    "@",
+    "modify"
+   ]
+  }
+ ],
+ "sql": [
+  {
+   "q": "What is the difference between INNER JOIN and LEFT JOIN?",
+   "k": [
+    "inner",
+    "left",
+    "rows",
+    "match",
+    "null",
+    "table"
+   ]
+  },
+  {
+   "q": "What is a primary key?",
+   "k": [
+    "unique",
+    "row",
+    "identify",
+    "table",
+    "null",
+    "key"
+   ]
+  }
+ ],
+ "javascript": [
+  {
+   "q": "What is the difference between let, const and var?",
+   "k": [
+    "scope",
+    "block",
+    "reassign",
+    "hoisting",
+    "const",
+    "var"
+   ]
+  },
+  {
+   "q": "What is a promise in JavaScript?",
+   "k": [
+    "async",
+    "resolve",
+    "reject",
+    "then",
+    "future",
+    "value"
+   ]
+  }
+ ],
+ "html": [
+  {
+   "q": "What is semantic HTML and why use it?",
+   "k": [
+    "meaning",
+    "header",
+    "accessibility",
+    "seo",
+    "tags",
+    "structure"
+   ]
+  }
+ ],
+ "css": [
+  {
+   "q": "Explain the CSS box model.",
+   "k": [
+    "margin",
+    "padding",
+    "border",
+    "content",
+    "element",
+    "box"
+   ]
+  }
+ ],
+ "react": [
+  {
+   "q": "What are props and state in React?",
+   "k": [
+    "props",
+    "state",
+    "component",
+    "pass",
+    "change",
+    "render"
+   ]
+  }
+ ],
+ "git": [
+  {
+   "q": "What is the difference between git merge and git rebase?",
+   "k": [
+    "merge",
+    "rebase",
+    "history",
+    "commit",
+    "branch",
+    "linear"
+   ]
+  }
+ ],
+ "docker": [
+  {
+   "q": "What is the difference between a Docker image and a container?",
+   "k": [
+    "image",
+    "container",
+    "running",
+    "template",
+    "instance",
+    "build"
+   ]
+  }
+ ],
+ "fastapi": [
+  {
+   "q": "Why use FastAPI?",
+   "k": [
+    "fast",
+    "async",
+    "validation",
+    "docs",
+    "python",
+    "type"
+   ]
+  }
+ ],
+ "machine learning": [
+  {
+   "q": "What is overfitting and how do you reduce it?",
+   "k": [
+    "training",
+    "test",
+    "generalise",
+    "regularisation",
+    "more data",
+    "validation"
+   ]
+  }
+ ],
+ "rest api": [
+  {
+   "q": "What are the main HTTP methods in a REST API?",
+   "k": [
+    "get",
+    "post",
+    "put",
+    "delete",
+    "resource",
+    "status"
+   ]
+  }
+ ],
+ "pandas": [
+  {
+   "q": "How do you handle missing values in pandas?",
+   "k": [
+    "fillna",
+    "dropna",
+    "missing",
+    "mean",
+    "null",
+    "dataframe"
+   ]
+  }
+ ],
+ "selenium": [
+  {
+   "q": "How do you handle dynamic elements in Selenium?",
+   "k": [
+    "wait",
+    "explicit",
+    "locator",
+    "xpath",
+    "element",
+    "dynamic"
+   ]
+  }
+ ],
+ "linux": [
+  {
+   "q": "What does chmod do in Linux?",
+   "k": [
+    "permission",
+    "read",
+    "write",
+    "execute",
+    "file",
+    "owner"
+   ]
+  }
+ ],
+ "postgresql": [
+  {
+   "q": "What is an index in a database and when do you add one?",
+   "k": [
+    "index",
+    "faster",
+    "search",
+    "query",
+    "column",
+    "write"
+   ]
+  }
+ ]
+}

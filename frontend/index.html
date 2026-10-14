@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Copilot</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><h1>Career Copilot</h1><nav id="nav" hidden></nav></header>
+<main>
+<section id="auth" class="card">
+  <h2 id="authTitle">Log in</h2>
+  <input id="aName" placeholder="Full name" hidden>
+  <input id="aEmail" placeholder="Email" type="email">
+  <input id="aPass" placeholder="Password (6+ characters)" type="password">
+  <button id="aGo">Log in</button>
+  <p class="muted"><a href="#" id="aSwitch">Create a new account</a></p>
+  <p id="aMsg" class="err"></p>
+</section>
+
+<section id="details" class="card" hidden>
+  <h2>Your details</h2>
+  <div class="grid">
+    <label>Full name<input id="full_name"></label><label>Email<input id="email"></label>
+    <label>Phone<input id="phone"></label><label>City<input id="city"></label>
+    <label>Job you want<input id="target" placeholder="e.g. python backend"></label><label>Degree<input id="degree" placeholder="BS Information Technology"></label>
+    <label>Institute<input id="institute"></label><label>Graduation year<input id="grad_year"></label>
+  </div>
+  <label>Skills (comma separated)<input id="skills" placeholder="python, sql, git, communication"></label>
+  <label>Projects (one per line, "Name: what it does and tools used")<textarea id="projects" rows="4"></textarea></label>
+  <label>Experience (one per line)<textarea id="experience" rows="3"></textarea></label>
+  <label>Certifications (one per line)<textarea id="certifications" rows="2"></textarea></label>
+  <button id="saveProfile">Save details</button> <span id="pMsg" class="ok"></span>
+</section>
+
+<section id="cv" class="card" hidden>
+  <h2>Your curriculum vitae</h2>
+  <button id="genCv">Generate</button> <button id="printCv" class="alt">Print or save as PDF</button>
+  <div id="cvBox" class="paper"></div>
+</section>
+
+<section id="jobs" class="card" hidden>
+  <h2>Jobs <span class="muted" id="jobsNote"></span></h2>
+  <div id="jobList"></div>
+</section>
+
+<section id="roadmap" class="card" hidden>
+  <h2>Roadmap <span class="muted" id="rmNote"></span></h2>
+  <div id="rmList"></div>
+</section>
+
+<section id="dash" class="card" hidden>
+  <h2>Dashboard</h2>
+  <div id="counts" class="counts"></div>
+  <table id="appTable"><thead><tr><th>Job</th><th>How</th><th>Status</th><th>Next</th></tr></thead><tbody></tbody></table>
+  <p id="feeNote" class="ok"></p>
+</section>
+
+<section id="interview" class="card" hidden>
+  <h2>Mock interview</h2>
+  <p class="muted">Available for jobs with status "interview". Type each answer, or use the microphone button if your browser supports it.</p>
+  <div id="ivStart"></div><div id="ivBox"></div><div id="ivResult"></div>
+</section>
+</main>
+<div id="paperPrint"></div>
+<script src="/static/app.js"></script></body></html>

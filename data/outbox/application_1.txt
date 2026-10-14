@@ -1,0 +1,11 @@
+To: careers@arbisoft.example
+Subject: Application for Associate Python Backend Developer
+
+Dear Hiring Team at Arbisoft,
+
+Please find my application for the Associate Python Backend Developer role below.
+
+Mehak Shafiq m@x.com | 0300 | Lahore Summary BS Information Technology from PUCIT with skills in python, git, communication, docker. Applying for the Associate Python Backend Developer role at Arbisoft. Education BS Information Technology , PUCIT 2027 Skills Tools and Cloud: docker, git Database: postgresql Programming: python Soft Skills: communication Web: fastapi Projects Career Copilot: built a FastAPI service with PostgreSQL and Docker
+
+Regards,
+Mehak Shafiq
