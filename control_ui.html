@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Copilot Control Center</title><link rel="icon" type="image/svg+xml" href="/brand/logo-mark.svg">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--bg:#0A0E16;--panel:#121A29;--panel2:#0F1623;--ink:#F2F6FC;--text:#D5DEEC;--mut:#9DABC4;--soft:#8A99B5;--line:rgba(160,185,230,.24);--line2:rgba(160,185,230,.12);
+--teal:#4C8DFF;--teal2:#8DB4FF;--gold:#8DB4FF;--sun:#2F6BF0;--green:#34D399;--red:#F87171;--sans:"DM Sans",-apple-system,"Segoe UI",sans-serif;--mono:"DM Sans",-apple-system,"Segoe UI",sans-serif;--serif:"DM Sans",-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;font-family:var(--sans)!important}html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 var(--sans);background:var(--bg)}
+body:after{display:none;content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:rgba(143,180,245,.5)}*{scrollbar-width:thin;scrollbar-color:#C3CCD9 transparent}
+.app{display:block}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:14px clamp(16px,4vw,56px) 40px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90V52C120 30 200 58 330 40S560 14 700 44 960 58 1200 28V90Z' fill='%232F5FA8'/%3E%3Cpath d='M0 90V68C160 52 260 76 420 62S700 44 860 66 1100 60 1200 54V90Z' fill='%2312305A'/%3E%3Ccircle cx='930' cy='30' r='14' fill='%238FB4F5'/%3E%3C/svg%3E") center bottom/100% 30px no-repeat,linear-gradient(180deg,#08162B,#0B1F3A 70%);box-shadow:0 10px 26px -14px rgba(11,31,58,.55)}
+nav .brand{display:flex;align-items:center;gap:12px}nav .brand svg{width:38px;height:38px}
+nav h1{font:800 24px/1 var(--sans);color:#fff;margin:0;letter-spacing:-.02em}nav h1 i{color:var(--gold);font-style:normal}
+nav small.k{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#B9CDEB;margin-top:4px}
+#tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;order:3;width:100%;flex:none;padding-bottom:2px}nav .brand{flex:1}#tabs::-webkit-scrollbar{display:none}
+nav #tabs button{position:relative;display:flex;gap:7px;align-items:baseline;background:none;border:0;border-radius:999px;color:#D4E1F4;font:700 14px var(--sans);padding:9px 15px;cursor:pointer;white-space:nowrap}
+nav #tabs button small{font:700 10.5px var(--sans);color:#9DB6DA}
+nav #tabs button:hover{color:#fff;background:rgba(255,255,255,.10)}nav #tabs button.on{color:#0B1F3A;background:var(--gold)}nav #tabs button.on small{color:#4a3a10}
+nav .st{display:flex;align-items:center;gap:10px;font:700 13.5px var(--sans);white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8696AD;margin-right:8px}.dot.on{background:#7EE0B0;box-shadow:0 0 0 4px rgba(126,224,176,.25)}
+main{max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,56px) 120px}
+h2{font:800 clamp(34px,4.6vw,56px)/1.04 var(--sans);margin:0 0 12px;letter-spacing:-.035em;color:var(--ink)}.sub{color:var(--mut);margin:0 0 26px}
+main>h2::before{content:"Control panel";display:table;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:#16233F;font:800 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#A9C6FF}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:0 1px 0 rgba(11,31,58,.04),0 18px 40px -26px rgba(11,31,58,.35)}
+
+.card h3{margin:0 0 6px;font:800 22px var(--sans);letter-spacing:-.02em;color:var(--ink)}.card .sub{margin-bottom:16px;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1;min-width:0}
+button.b,a.b{border:1.5px solid var(--line);border-radius:999px;padding:11px 22px;font:800 14px var(--sans);cursor:pointer;background:#16203A;color:var(--ink);text-decoration:none;display:inline-block;transition:transform .12s,background .12s}
+button.b:hover,a.b:hover{background:#1D2A47;transform:translateY(-1px)}
+button.b.coral,a.b.coral,button.b.green{background:var(--sun);border-color:var(--sun);color:#fff}button.b.coral:hover,a.b.coral:hover,button.b.green:hover{background:#163C98}
+button.b.line,a.b.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button.b.red{background:rgba(248,113,113,.12);color:#FCA5A5;border-color:rgba(248,113,113,.4)}
+button.b:disabled{opacity:.45;cursor:default;transform:none}button.b.sm,a.b.sm{padding:7px 15px;font-size:13px}
+label{display:block;font:800 11.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 6px;color:var(--ink)}label small{font:500 13.5px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--mut);display:block;margin:4px 0 8px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font:500 15px var(--sans);background:#0C1320;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,118,111,.18)}
+textarea{font-size:13.5px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;font:700 11.5px var(--sans);letter-spacing:.03em;background:#1D2A47;color:#C9D5EA}
+.chip.g{background:rgba(52,211,153,.15);color:#6EE7B7}.chip.r{background:rgba(248,113,113,.15);color:#FCA5A5}.chip.v{background:rgba(139,156,255,.16);color:#B7C2FF}.chip.y{background:rgba(141,180,255,.15);color:#A9C6FF}
+.prov{display:flex;gap:14px;align-items:center;padding:15px 0;border-top:1px solid var(--line2);flex-wrap:wrap}.prov:first-of-type{border-top:0}.prov b{font-size:15.5px;color:var(--ink)}.prov small{color:var(--soft);font:12px var(--sans);word-break:break-all}
+.prov .num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:800 16px var(--sans)}
+.log,.out{background:#0B1F3A;color:#CDEBE3;border-radius:16px;padding:16px;font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace!important;white-space:pre-wrap;overflow:auto}.log *,.out *{font-family:ui-monospace,Menlo,Consolas,monospace!important}.log{height:300px}.out{max-height:320px;margin-top:12px}
+.tog{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line2)}.tog:first-of-type{border-top:0}.tog b{display:block;color:var(--ink)}.tog span{color:var(--mut);font-size:13.5px}
+.sw{position:relative;width:48px;height:28px;flex:none;margin-top:2px}.sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;background:#34415E;border-radius:99px;transition:.15s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.15s}
+.sw input:checked+i{background:var(--teal)}.sw input:checked+i:after{transform:translateX(20px)}
+.sw input:focus-visible+i{box-shadow:0 0 0 4px rgba(23,118,111,.3)}
+.src{font:12px var(--sans);color:var(--soft);margin-left:6px;text-transform:none;letter-spacing:0}.rs{border:0;background:none;color:var(--teal2);cursor:pointer;font-size:12.5px;font-weight:700;padding:0 0 0 6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px clamp(16px,4vw,56px);display:none;gap:14px;align-items:center;z-index:30;flex-wrap:wrap;box-shadow:0 -12px 30px -12px rgba(11,31,58,.5)}.bar.show{display:flex}
+.bar .b.line{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}.bar .b.line:hover{background:rgba(255,255,255,.12)}
+.toast{position:fixed;right:22px;top:92px;background:#16203A;border:1px solid var(--line);border-left:5px solid var(--gold);color:var(--ink);padding:13px 18px;border-radius:14px;z-index:40;max-width:430px;box-shadow:0 20px 50px -20px rgba(11,31,58,.5);font-weight:600}.toast.bad{border-left-color:var(--sun)}
+.note{background:rgba(141,180,255,.1);border:1px solid rgba(141,180,255,.3);color:#C9D9F7;border-radius:14px;padding:12px 16px;font-size:14px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:10px 8px;border-top:1px solid var(--line2);vertical-align:top}th{color:var(--soft);font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-top:0}
+code{font:12.5px ui-monospace,Menlo,Consolas,monospace!important;background:#E8ECF2;padding:1px 7px;border-radius:6px;color:var(--ink)}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin:4px 0 8px}
+.pre{background:#16203A;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;text-align:left;cursor:pointer;color:var(--ink);font:800 14.5px var(--sans);display:block;width:100%}
+.pre:hover{border-color:var(--teal);background:#1B2845}.pre.on{border-color:var(--sun);box-shadow:0 0 0 4px rgba(47,107,240,.25);background:#14284A}
+.pre small{display:block;margin-top:5px;color:var(--soft);font:600 11.5px var(--sans)}.pre .chip{float:right}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 50px;border-top:1px solid var(--line2);color:var(--text)}ol.steps li:first-child{border-top:0}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:800 14px var(--sans)}
+.agrow{display:grid;grid-template-columns:1.1fr 1.6fr 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line2)}.agrow:first-of-type{border-top:0}.agrow small{color:var(--mut);display:block}
+h2+.sub{max-width:720px}
+@media(max-width:900px){.grid,.agrow{grid-template-columns:1fr}nav .st{width:100%}#tabs{order:3;width:100%;flex:none}main{padding:26px 14px 120px}.card{padding:20px;border-radius:18px}.toast{right:12px;left:12px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app"><nav><div class="brand"><img src="/brand/logo-mark.svg" alt="" width="38" height="38" style="border-radius:11px"><div><h1>Control <i>panel</i></h1><small class="k">Career Copilot</small></div></div><div id="tabs"></div>
+<div class="st"><span><span class="dot" id="sdot"></span><b id="stxt">…</b></span><a class="b sm coral" id="openApp" target="_blank" style="display:none">Open Career Copilot</a></div></nav>
+<main id="main"></main></div>
+<div class="bar" id="bar"><span class="sp">Settings saved. Restart the website for the change to take effect.</span><button class="b coral" id="barGo">Restart now</button><button class="b line" id="barX">Later</button></div>
+<script>
+const TOKEN="__TOKEN__", $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api=async(p,body)=>{const r=await fetch(p,{method:body?"POST":"GET",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});if(!r.ok&&r.status!==500)throw new Error("Request failed ("+r.status+")");return r.json()};
+function toast(m,bad){const t=document.createElement("div");t.className="toast"+(bad?" bad":"");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),bad?7000:3500)}
+let S=null,tab=localStorage.getItem("cc_tab")||"server",logTimer=0;
+const TABS=[["server","Website"],["ai","AI providers"],["agents","Agents"],["scoring","Scoring and rules"],["prompts","AI prompts"],["email","Email"],["guide","Setup guide"],["stack","What we use"],["data","Data and tests"]];
+const ICON={server:"▶",ai:"✦",agents:"◈",scoring:"∑",prompts:"✎",email:"✉",guide:"?",stack:"▦",data:"▤"};
+function drawTabs(){$("#tabs").innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?"on":""}"><small>0${TABS.findIndex(t=>t[0]===k)+1}</small>${l}</button>`).join("");$$("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;localStorage.setItem("cc_tab",tab);render()})}
+async function load(){S=await api("/api/state");const sv=S.server;$("#sdot").className="dot"+(sv.running||sv.external?" on":"");$("#stxt").textContent=sv.running?"Website running":sv.external?"Running elsewhere":"Website stopped";
+ const a=$("#openApp");a.style.display=sv.running||sv.external?"inline-block":"none";a.href="http://localhost:"+sv.port}
+const grp=(...names)=>S.settings.filter(f=>names.includes(f.group));
+function field(f){const id="f_"+f.key,src=f.source==="default"?"":`<span class="src">${f.source==="panel"?"changed here":"from .env"}</span><button class="rs" data-reset="${f.key}">reset</button>`;let inp;
+ if(f.type==="bool")return `<div class="tog" data-k="${f.key}"><label class="sw"><input type="checkbox" id="${id}" ${f.value?"checked":""}><i></i></label><div><b>${esc(f.label)}${src}</b><span>${esc(f.hint)}</span></div></div>`;
+ if(f.type==="json")inp=`<textarea id="${id}" rows="9">${esc(JSON.stringify(f.value,null,2))}</textarea>`;
+ else if(f.type.startsWith("select"))inp=`<select id="${id}">${f.type.split(":")[1].split(",").map(o=>`<option ${o===f.value?"selected":""}>${o}</option>`).join("")}</select>`;
+ else if(f.type==="secret")inp=`<input id="${id}" type="password" autocomplete="new-password" placeholder="${f.has_value?"saved (type to replace)":"not set"}">`;
+ else if(f.type==="int"||f.type==="float")inp=`<input id="${id}" type="number" step="${f.type==="int"?1:"any"}" value="${f.value}">`;
+ else inp=`<input id="${id}" type="text" value="${esc(f.value)}">`;
+ return `<div data-k="${f.key}" style="${f.type==="json"?"grid-column:1/-1":""}"><label for="${id}">${esc(f.label)}${src}<small>${esc(f.hint)}${f.type!=="json"&&f.type!=="secret"&&f.default!==""?` (default: ${esc(f.default)})`:""}</small></label>${inp}</div>`}
+function form(id,fields,btn="Save changes"){return `<div id="${id}"><div class="grid">${fields.map(field).join("")}</div><div class="row" style="margin-top:16px"><button class="b coral" data-save="${id}">${btn}</button><span class="sub" style="margin:0" id="${id}_m"></span></div></div>`}
+function collect(id){const v={};$$(`#${id} [data-k]`).forEach(w=>{const k=w.dataset.k,e=$("input,select,textarea",w);v[k]=e.type==="checkbox"?e.checked:e.value});return v}
+function wireForms(){$$("[data-save]").forEach(b=>b.onclick=async()=>{const r=await api("/api/settings",{values:collect(b.dataset.save)});
+  if(!r.ok)return toast(r.errors.join("\n"),true);if(r.warnings?.length)toast("Saved. Note: "+r.warnings.join(" "),true);else toast("Saved");await load();if(S.server.running)$("#bar").classList.add("show");render()});
+ $$("[data-reset]").forEach(b=>b.onclick=async()=>{await api("/api/settings",{values:{},reset:[b.dataset.reset]});toast("Back to the default");await load();if(S.server.running)$("#bar").classList.add("show");render()})}
+const fmtUp=s=>s<60?s+" s":s<3600?Math.round(s/60)+" min":(s/3600).toFixed(1)+" h";
+
+function pServer(){const sv=S.server;return `<h2>Website</h2><p class="sub">This is the on and off switch. Press <b>Start</b> and the website runs on this computer. Press <b>Stop</b> to turn it off. The log below shows what the website is doing, so you can see errors here.</p>
+ <div class="card"><div class="row"><div class="sp"><h3><span class="dot ${sv.running?"on":""}"></span>${sv.running?"Running":sv.external?"A program is already using port "+sv.port:"Stopped"}</h3>
+ <p class="sub" style="margin:0">${sv.running?`Address <b>http://localhost:${sv.port}</b> · up ${fmtUp(sv.uptime)}`:`It will open at http://localhost:${sv.port}`}</p></div>
+ <button class="b green" id="bStart" ${sv.running?"disabled":""}>Start</button><button class="b red" id="bStop" ${sv.running?"":"disabled"}>Stop</button><button class="b line" id="bRe" ${sv.running?"":"disabled"}>Restart</button></div>
+ ${S.uses_rules?`<div class="note">No AI provider is set up, so the app uses fixed rules only. Add a free one in <b>AI providers</b>.</div>`:""}</div>
+ <div class="card"><div class="row"><h3 class="sp">Log</h3><button class="b line sm" id="bInst">Install requirements</button></div><div class="log" id="log">…</div><div id="instOut"></div></div>
+ <div class="card"><h3>Server settings</h3><p class="sub">The door number the website uses on this computer. Most people never change it.</p>${form("fsrv",grp("Server"))}</div>`}
+function pAi(){const rows=S.providers.map((p,i)=>`<div class="prov" data-id="${p.id}"><div class="num">${i+1}</div><div class="sp"><b>${esc(p.name)}</b> <span class="chip ${p.enabled?"g":""}">${p.enabled?"on":"off"}</span> <span class="chip v">${p.style==="anthropic"?"Claude style":"OpenAI style"}</span><br><small>${esc(p.model)} · ${esc(p.url)} · key ${esc(p.key_hint||"missing")}</small><div class="tr" style="margin-top:4px"></div></div>
+  <button class="b line sm" data-pa="up">↑</button><button class="b line sm" data-pa="down">↓</button><button class="b line sm" data-pa="test">Test</button><button class="b line sm" data-pa="toggle">${p.enabled?"Turn off":"Turn on"}</button><button class="b line sm" data-pa="edit">Edit</button><button class="b red sm" data-pa="delete">Remove</button></div>`).join("");
+ const env=S.env_providers.map(p=>`<div class="prov"><div class="sp"><b>${esc(p.name)}</b> <span class="chip y">from .env</span><br><small>${esc(p.model)} · ${esc(p.url)}</small></div></div>`).join("");
+ const recent=(S.ai?.recent||[]);
+ return `<h2>AI providers</h2><p class="sub">Connect any AI service. The app tries them in order. If one fails (free limit reached, wrong key), it moves to the next one.</p>
+ <div class="card"><h3>Your providers</h3><p class="sub">Top of the list is tried first.</p>${rows||env||`<p class="sub" style="margin:0">None yet. Add one below. Several have a free plan.</p>`}${rows&&env?env:""}</div>
+ <div class="card"><h3 id="addT">Add an AI</h3><p class="sub">Start from a ready-made one, or choose <b>Any other AI</b> and fill in your own address. Paste your key, press Test, then Add.</p>
+  <div class="presets" id="presets">${Object.entries(S.presets).map(([k,p])=>`<button class="pre" data-pre="${k}"><span class="chip ${p.free?"g":"y"}">${p.free?"free":"paid"}</span>${esc(p.name)}<small>${esc(p.model)}</small></button>`).join("")}<button class="pre" data-pre=""><span class="chip v">custom</span>Any other AI<small>your own address and key</small></button></div>
+  <div class="row"><a id="signup" class="b line sm" target="_blank" style="display:none">Get a key ↗</a></div>
+  <div class="grid"><div><label>Name</label><input id="pName" type="text" placeholder="My AI"></div><div><label>Model name<small>Names change. Check the provider page if a test fails.</small></label><input id="pModel" type="text"></div>
+  <div style="grid-column:1/-1"><label>Address<small>The base address of the API, for example https://api.example.com/v1</small></label><input id="pUrl" type="text" placeholder="https://.../v1"></div>
+  <div><label>How it talks<small>Most services copy the OpenAI way. Choose Claude style only for Anthropic's own API.</small></label><select id="pStyle"><option value="openai">OpenAI style (most services)</option><option value="anthropic">Claude style (Anthropic)</option></select></div>
+  <div><label>API key<small>Stored only on this computer in data/settings.json</small></label><input id="pKey" type="password" autocomplete="new-password"></div></div>
+  <div class="row" style="margin-top:16px"><button class="b line" id="pTest">Test</button><button class="b coral" id="pAdd">Add AI</button><button class="b line" id="pCancel" style="display:none">Cancel edit</button><span id="pRes" class="sub" style="margin:0"></span></div></div>
+ <div class="card"><h3>Model settings</h3><p class="sub">Temperature, time limits, retries and how many steps an agent may take.</p>${form("fai",grp("AI model"))}</div>
+ <div class="card"><h3>Recent AI calls</h3><p class="sub">${S.ai?"The last calls made by the running website. Steps are how many times the agent went round its loop; tools are what it looked up.":"Start the website to see its calls here."}</p>${recent.length?`<table><tr><th>Agent</th><th>Model</th><th>Time</th><th>Steps</th><th>Tools used</th><th>Result</th></tr>${recent.map(r=>`<tr><td>${esc(r.agent)}</td><td>${esc(r.model||"")}</td><td>${r.ms} ms</td><td>${r.steps??""}</td><td>${(r.tools||[]).map(t=>`<span class="chip v">${esc(t)}</span>`).join(" ")}</td><td>${r.ok?`<span class="chip g">ok</span>`:`<span class="chip r" title="${esc(r.error)}">failed</span> ${esc(r.error)}`}</td></tr>`).join("")}</table>`:""}</div>`}
+function pAgents(){const ap=S.agent_providers||{};const prov=S.providers;
+ return `<h2>Agents</h2><p class="sub">An agent is an AI helper with one job. It can look things up with its own tools, think in steps, then answer. Turn an agent off and that part of the app uses plain rules.</p>
+ <div class="card"><h3>Which AI each agent uses</h3><p class="sub">Leave it on <b>Automatic</b> to use the first working provider. Pick one to give an agent a specific AI, for example a stronger one for the interview coach.</p>
+  ${S.agents.map(a=>`<div class="agrow"><div><b>${esc(a.label)}</b><small>${esc(a.hint)}</small></div><div><select data-ap="${a.key}"><option value="">Automatic</option>${prov.map(p=>`<option value="${p.id}" ${ap[a.key]===p.id?"selected":""}>${esc(p.name)} · ${esc(p.model)}</option>`).join("")}</select></div><div>${(S.tools&&S.tools[a.key]||[]).map(t=>`<span class="chip v">${esc(t)}</span>`).join(" ")}</div></div>`).join("")}</div>
+ <div class="card"><h3>Switch agents on or off</h3>${form("fag",grp("Agents"))}</div>
+ <div class="card"><h3>How they work together</h3><p class="sub" style="margin:0">Mock interview: <b>Question writer</b> → you answer → <b>Answer judge</b> → (<b>Reviewer</b>) → <b>Interview coach</b>. Applying: <b>CV writer</b> and <b>Cover letter writer</b>. Roadmap: <b>Roadmap coach</b>. Skill tests: <b>Test writer</b> and <b>Test coach</b>. Their wording is in the <b>AI prompts</b> tab. The purple tags above are the tools each agent can call.</p></div>`}
+function pScoring(){const g=n=>grp(n);return `<h2>Scoring and rules</h2><p class="sub">Every number that decides a score, a test or the roadmap. Change one, press Save, then Restart. A "weight" is how much something counts. Weights in one group should add up to 1.</p>
+ <div class="card"><h3>Interview scoring</h3><p class="sub"><b>How one answer is scored:</b> the AI judge gives a mark. The fixed rules give another mark (key ideas, length, clear speaking). The two are mixed using the "AI share". Then the repeated-word check and the auditor agent lower the mark if the answer was padded or repeated.<br><b>How the whole interview is scored:</b> answers + speaking style + face (if the camera is on), each with its own weight.</p>${form("fsc",g("Interview scoring"))}</div>
+ <div class="card"><h3>Interview formats and job types</h3>${form("ffm",g("Interview formats"))}</div>
+ <div class="card"><h3>Skill tests and roadmap</h3>${form("frm",g("Skill tests and roadmap"))}</div>`}
+function pPrompts(){return `<h2>AI prompts</h2><p class="sub">These are the exact words each agent says to the AI. Change them to change how an agent behaves, for example to make the judge harder. Keep the part that describes the answer shape (the JSON), and keep <code>{catalog}</code> and <code>{n}</code> where they are. To write a real curly bracket, type it twice: <code>{{</code> and <code>}}</code>. You can always press Reset to go back.</p>
+ ${S.prompts.map(p=>`<div class="card" data-p="${p.name}"><div class="row"><h3 class="sp">${p.name.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase())}</h3>${p.overridden?`<span class="chip v">edited</span>`:""}</div>
+  <textarea rows="9">${esc(p.text)}</textarea><div class="row" style="margin-top:10px"><button class="b coral sm" data-ps>Save</button><button class="b line sm" data-pr ${p.overridden?"":"disabled"}>Reset to the original</button></div></div>`).join("")}`}
+function pEmail(){return `<h2>Email</h2><p class="sub">This is how the app sends job applications. Leave the mail server empty and it only saves emails inside the app (a test mailbox). Press a button below to fill the server for you. Not sure where to get the password? Open the <b>Setup guide</b> tab.</p>
+ <div class="card"><h3>Quick fill</h3><p class="sub">Fills the server, port and security boxes. You still type your own login and password.</p><div class="row"><button class="b line sm" data-mail="smtp.gmail.com">Gmail</button><button class="b line sm" data-mail="smtp-mail.outlook.com">Outlook</button><button class="b line sm" data-mail="smtp-relay.brevo.com">Brevo (free)</button><button class="b line sm" data-mail="">Test mailbox (no sending)</button><a class="b line sm" href="#" onclick="tab='guide';localStorage.setItem('cc_tab',tab);render();return false">How to get the password</a></div></div>
+ <div class="card">${form("fem",grp("Email"))}</div>
+ <div class="card"><h3>Send a test email</h3><p class="sub">Uses the saved settings above.</p><div class="row"><input id="eTo" type="text" placeholder="your@email.com" style="max-width:340px"><button class="b coral" id="eSend">Send test</button><span id="eRes" class="sub" style="margin:0"></span></div></div>`}
+function pData(){const d=S.db;return `<h2>Data and tests</h2><p class="sub">Save a copy of your data, wipe it, or check that everything still works after you changed settings.</p>
+ <div class="card"><h3>Database</h3><p class="sub">${d.exists?`<code>${esc(d.path)}</code> · ${(d.size/1024).toFixed(0)} KB`:"No database yet. It is created when the website first runs."}</p>
+  <div class="row"><button class="b coral" id="dBack" ${d.exists?"":"disabled"}>Back up now</button><input id="dConf" type="text" placeholder="type DELETE to reset" style="max-width:200px"><button class="b red" id="dReset" ${d.exists?"":"disabled"}>Delete all user data</button></div>
+  ${d.backups.length?`<p class="sub" style="margin-top:12px">Backups in data/backups: ${d.backups.map(esc).join(", ")}</p>`:""}</div>
+ <div class="card"><h3>Run the tests</h3><p class="sub">Checks that everything still works after you change settings. The AI test uses a fake server, so it costs nothing.</p>
+  <div class="row"><button class="b line" data-job="flow">Test the whole app</button><button class="b line" data-job="ai">Test the AI agents</button></div><div id="jobOut"></div></div>`}
+
+const STEPS = (title, intro, steps, link) => `<div class="card"><h3>${title}</h3><p class="sub">${intro}</p><ol class="steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>${link ? `<div class="row" style="margin-top:14px"><a class="b line sm" target="_blank" href="${link[1]}">${link[0]} ↗</a></div>` : ""}</div>`;
+function pGuide() {
+  return `<h2>Setup guide</h2><p class="sub">Short steps to get each thing working. Everything here is free. You only need to do the parts you want.</p>
+  ${STEPS("1. Get a free AI key (Groq, the fastest to start)", "A key is a long secret text that lets this app use an AI service. Groq gives a free plan, and its Whisper model also makes your voice answers more accurate.", [
+    "Open <b>console.groq.com</b> and sign up with your Google account.", "Click <b>API Keys</b> in the left menu, then <b>Create API Key</b>. Give it any name.", "Copy the key. It starts with <code>gsk_</code>. Groq shows it only once.",
+    "Come back here: <b>AI providers</b> tab, click the <b>Groq</b> card, paste the key in <b>API key</b>, press <b>Test</b>, then <b>Add AI</b>.", "Press <b>Restart now</b> in the bar at the bottom."], ["Open Groq", "https://console.groq.com"])}
+  ${STEPS("2. Other free AI keys (a backup if one runs out)", "The app tries your AIs from top to bottom. A second free key keeps it working when the first one hits its daily limit.", [
+    "<b>Google Gemini:</b> open aistudio.google.com, click <b>Get API key</b>, then <b>Create API key</b>.", "<b>OpenRouter:</b> open openrouter.ai, sign up, open <b>Keys</b>, create a key. Choose a model whose name ends with <code>:free</code>.",
+    "<b>Cerebras:</b> open cloud.cerebras.ai, sign up, open <b>API Keys</b>.", "<b>Mistral:</b> open console.mistral.ai, sign up, open <b>API Keys</b>.", "In <b>AI providers</b> click the same-named card, paste the key, Test, Add."], ["Open Gemini", "https://aistudio.google.com"])}
+  ${STEPS("3. Add any other AI", "Use this for any service that is not in the list.", [
+    "In <b>AI providers</b> click <b>Any other AI</b>.", "<b>Address:</b> on the service's website look for 'API', 'base URL' or 'endpoint'. It often ends with <code>/v1</code>.", "<b>Model name:</b> copy it exactly from the service's model list.",
+    "<b>How it talks:</b> choose <b>OpenAI style</b> unless the service is Anthropic (Claude style).", "Paste your key, press <b>Test</b>. If it says Works, press <b>Add AI</b>."])}
+  ${STEPS("4. Send real emails (Gmail)", "Without this the app only saves emails inside itself (a test mailbox). With this it sends them from your Gmail.", [
+    "Open <b>myaccount.google.com/security</b> and turn on <b>2-Step Verification</b> if it is off.", "Open <b>myaccount.google.com/apppasswords</b>. Type a name such as Career Copilot and click <b>Create</b>.", "Google shows a 16 letter password. Copy it without spaces.",
+    "In the <b>Email</b> tab press the <b>Gmail</b> button. It fills the server and port for you.", "Type your Gmail address in <b>Mail user</b> and paste the 16 letters in <b>Mail password</b>. Save.", "Type your own email in <b>Send a test email</b> and press the button. Check your inbox."], ["Open Google App passwords", "https://myaccount.google.com/apppasswords"])}
+  ${STEPS("5. Send emails with Brevo (free, 300 a day, no Gmail needed)", "Good if Gmail blocks you or you want a separate sender.", [
+    "Sign up at <b>brevo.com</b> (free plan).", "Open <b>SMTP and API</b> in your account menu, then the <b>SMTP</b> tab.", "Copy the <b>Login</b> and click <b>Generate a new SMTP key</b>. Copy the key.",
+    "In the <b>Email</b> tab press <b>Brevo</b>, paste the login in <b>Mail user</b> and the key in <b>Mail password</b>.", "In Brevo open <b>Senders</b> and verify the address you want to send from. Put the same address in <b>From address</b>."], ["Open Brevo", "https://www.brevo.com"])}
+  ${STEPS("6. Change the website port", "Only needed if the website will not start because another program uses the same door number.", ["Open the <b>Website</b> tab and find <b>Server settings</b>.", "Change <b>Web address port</b> to another number such as 8010. Save.", "Press <b>Restart</b>. The new address is shown at the top."])}
+  ${STEPS("7. Tune the scoring", "If interview scores feel too high or too low.", ["Open <b>Scoring and rules</b>.", "Raise <b>How strict the rule score is</b> to make marking harder. Lower it to make it kinder.", "Raise <b>How hard repeated words are punished</b> if people can pad answers.", "Run <b>Test the AI agents</b> in the Data and tests tab to check nothing broke."])}`;
+}
+const STACK = [
+  ["Website pages", "Plain HTML, CSS and JavaScript. No build step.", "frontend/index.html, frontend/js/", "Fast, simple, runs anywhere, free."],
+  ["Animations", "GSAP 3 and ScrollTrigger (saved inside the project)", "frontend/vendor/", "Smooth motion, works offline."],
+  ["Fonts", "DM Sans for all text. Saved inside the project.", "frontend/vendor/fonts/", "Clean, modern, free licence, works offline."],
+  ["Website server", "Python with FastAPI and Uvicorn", "backend/main.py", "Fast, simple, free."],
+  ["Database", "SQLite (one file)", "data/app.db", "No setup. One file you can back up."],
+  ["AI connection", "Any AI service by web address and key (OpenAI style or Claude style)", "backend/llm.py", "Works with free providers. Failover to the next one."],
+  ["AI agents", "A loop: think, call a tool, read the result, answer. Checked and repaired.", "backend/agents/", "Real agents, not a single question."],
+  ["AI instructions", "Plain text prompts you can edit", "backend/prompts.py", "Change AI behaviour without code."],
+  ["Voice to text", "Whisper (free on Groq) with the browser as backup", "backend/stt.py, frontend/js/interview.js", "Hears better and ignores noise."],
+  ["Voice of the interviewer", "The browser's own speech voice", "frontend/js/interview.js", "Free, no key."],
+  ["Face and expression", "face-api.js tiny models, run in your browser", "frontend/vendor/", "Your video never leaves your computer."],
+  ["Repeated-word check", "Plain Python checks (no AI)", "backend/quality.py", "Fast and cannot be talked around."],
+  ["Answer scoring", "AI judge + auditor agent + fixed rules, blended", "backend/interview.py", "Fair and hard to cheat."],
+  ["CV pages", "15 HTML templates, printed to PDF by the browser", "frontend/cv.css", "No paid tool."],
+  ["Email", "Python smtplib with your own mail server", "backend/main.py", "Free with Gmail or Brevo."],
+  ["Control Center", "Python standard library only", "control.py, control_ui.html", "Nothing extra to install."],
+  ["All settings", "One file with every number and its help text", "backend/config.py", "Change anything in one place."],
+];
+function pStack() {
+  return `<h2>What we use</h2><p class="sub">Every part of the app, what runs it, and where it lives. All of it is free.</p>
+  <div class="card"><table><tr><th>Part</th><th>What we use</th><th>Where</th><th>Why</th></tr>${STACK.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><code>${r[2]}</code></td><td>${r[3]}</td></tr>`).join("")}</table></div>
+  <div class="card"><h3>Free AI models we suggest</h3><p class="sub">Different jobs need different strengths. Names can change. If a test fails, check the provider page.</p>
+  <table><tr><th>Job</th><th>Suggested model</th><th>Where (free)</th></tr>
+  <tr><td><b>Answer judge, auditor, coach</b> (needs careful thinking)</td><td><code>openai/gpt-oss-120b</code>, or <code>gemini-2.5-flash</code></td><td>Groq, Google AI Studio</td></tr>
+  <tr><td><b>Fast helpers</b> (skill reader, questions, test writer)</td><td><code>llama-3.3-70b</code> or <code>mistral-small-latest</code></td><td>Cerebras, Mistral</td></tr>
+  <tr><td><b>CV writer, cover letter</b> (good writing)</td><td><code>gemini-2.5-flash</code> or <code>openai/gpt-oss-120b</code></td><td>Google AI Studio, Groq</td></tr>
+  <tr><td><b>Voice to text</b></td><td><code>whisper-large-v3-turbo</code></td><td>Groq</td></tr>
+  <tr><td><b>Backup when limits run out</b></td><td>Any model ending <code>:free</code></td><td>OpenRouter</td></tr></table>
+  <p class="sub" style="margin:12px 0 0">Tip: in the <b>Agents</b> tab you can give the judge and auditor a strong model and the small helpers a fast one.</p></div>`;
+}
+const PAGES={server:pServer,ai:pAi,agents:pAgents,scoring:pScoring,prompts:pPrompts,email:pEmail,guide:pGuide,stack:pStack,data:pData};
+let editId=null;
+function render(){clearInterval(logTimer);drawTabs();$("#main").innerHTML=PAGES[tab]();wireForms();wire[tab]?.()}
+const wire={
+ server(){const act=async a=>{const r=await api("/api/server",{action:a});toast(r.message);await load();render()};$("#bStart").onclick=()=>act("start");$("#bStop").onclick=()=>act("stop");$("#bRe").onclick=()=>act("restart");
+  $("#bInst").onclick=async e=>{e.target.disabled=true;e.target.textContent="Installing...";const r=await api("/api/job",{name:"install"});$("#instOut").innerHTML=`<div class="out">${esc(r.output)}</div>`;e.target.disabled=false;e.target.textContent="Install requirements"};
+  const tick=async()=>{const r=await api("/api/logs"),el=$("#log");if(!el)return;const bot=el.scrollTop+el.clientHeight>=el.scrollHeight-30;el.textContent=r.lines.join("\n")||"(nothing yet — press Start)";if(bot)el.scrollTop=el.scrollHeight};tick();logTimer=setInterval(()=>{tick();load()},2000)},
+ ai(){let pre="";const fill=k=>{const p=S.presets[k]||{name:"",url:"",model:"",style:"openai"};$$(".pre").forEach(x=>x.classList.toggle("on",x.dataset.pre===k));$("#pName").value=p.name;$("#pUrl").value=p.url;$("#pModel").value=p.model;$("#pStyle").value=p.style||"openai";$("#pKey").value=p.key||"";(p.key?$("#pName"):$("#pKey")).focus();const s=$("#signup");s.style.display=p.signup?"inline-block":"none";s.href=p.signup||"#"};
+  $$("[data-pre]").forEach(b=>b.onclick=()=>fill(b.dataset.pre));
+  const vals=()=>({name:$("#pName").value,url:$("#pUrl").value,model:$("#pModel").value,key:$("#pKey").value,style:$("#pStyle").value});
+  $("#pTest").onclick=async e=>{e.target.disabled=true;$("#pRes").textContent="Testing...";const r=await api("/api/providers",Object.assign({action:"test"},editId&&!$("#pKey").value?{id:editId}:vals()));e.target.disabled=false;
+   $("#pRes").innerHTML=!r.ok?esc(r.error):r.result.ok?`<span class="chip g">Works</span> ${r.result.ms} ms`:`<span class="chip r">Failed</span> ${esc(r.result.error)}`};
+  $("#pAdd").onclick=async()=>{const r=await api("/api/providers",Object.assign({action:editId?"update":"add",id:editId},vals()));if(!r.ok)return toast(r.error,true);toast(editId?"Updated":"AI added");editId=null;await load();if(S.server.running)$("#bar").classList.add("show");render()};
+  $("#pCancel").onclick=()=>{editId=null;render()};
+  $$("[data-pa]").forEach(b=>b.onclick=async()=>{const id=b.closest(".prov").dataset.id,a=b.dataset.pa;
+   if(a==="edit"){const p=S.providers.find(x=>x.id===id);editId=id;$("#pName").value=p.name;$("#pUrl").value=p.url;$("#pModel").value=p.model;$("#pStyle").value=p.style||"openai";$("#pKey").placeholder="leave empty to keep the saved key";$("#addT").textContent="Edit this AI";$("#pAdd").textContent="Save changes";$("#pCancel").style.display="inline-block";$("#pName").scrollIntoView({behavior:"smooth",block:"center"});return}
+   if(a==="delete"&&!confirm("Remove this provider?"))return;
+   if(a==="test"){b.disabled=true;const box=b.closest(".prov").querySelector(".tr");box.textContent="Testing...";const r=await api("/api/providers",{action:"test",id});b.disabled=false;box.innerHTML=r.result?.ok?`<span class="chip g">Works</span> ${r.result.ms} ms`:`<span class="chip r">Failed</span> ${esc(r.result?.error||r.error)}`;return}
+   await api("/api/providers",{action:a==="up"||a==="down"?"move":a,id,dir:a});await load();if(S.server.running)$("#bar").classList.add("show");render()})},
+ agents(){$$("[data-ap]").forEach(s=>s.onchange=async()=>{const r=await api("/api/agent-provider",{agent:s.dataset.ap,provider:s.value});if(!r.ok)return toast(r.error,true);toast(s.value?"Saved":"This agent now picks automatically");await load();if(S.server.running)$("#bar").classList.add("show")})},
+ prompts(){$$("[data-p]").forEach(c=>{const n=c.dataset.p;$("[data-ps]",c).onclick=async()=>{const r=await api("/api/prompts",{name:n,text:$("textarea",c).value});if(!r.ok)return toast(r.error,true);toast("Prompt saved");await load();if(S.server.running)$("#bar").classList.add("show");render()};
+  $("[data-pr]",c).onclick=async()=>{await api("/api/prompts",{name:n,reset:true});toast("Original restored");await load();if(S.server.running)$("#bar").classList.add("show");render()}})},
+ email(){$$("[data-mail]").forEach(b=>b.onclick=()=>{const h=b.dataset.mail;$("#f_CC_SMTP_HOST").value=h;$("#f_CC_SMTP_PORT").value=587;const t=$("#f_CC_SMTP_TLS");if(t)t.checked=true;toast(h?"Filled. Now type your login and password, then press Save changes.":"Cleared. Emails will only be saved in the test mailbox.")});$("#eSend").onclick=async e=>{e.target.disabled=true;$("#eRes").textContent="Sending...";const r=await api("/api/email-test",{to:$("#eTo").value});e.target.disabled=false;$("#eRes").innerHTML=r.ok?`<span class="chip g">Sent</span> check your inbox`:`<span class="chip r">Failed</span> ${esc(r.error)}`}},
+ data(){$("#dBack")&&($("#dBack").onclick=async()=>{const r=await api("/api/db",{action:"backup"});if(!r.ok)return toast(r.error,true);toast("Saved "+r.file);await load();render()});
+  $("#dReset")&&($("#dReset").onclick=async()=>{const r=await api("/api/db",{action:"reset",confirm:$("#dConf").value});if(!r.ok)return toast(r.error,true);toast("Database deleted");await load();render()});
+  $$("[data-job]").forEach(b=>b.onclick=async()=>{b.disabled=true;$("#jobOut").innerHTML=`<div class="out">Running... this can take up to a minute.</div>`;const r=await api("/api/job",{name:b.dataset.job});b.disabled=false;$("#jobOut").innerHTML=`<div class="out" style="border-left:4px solid ${r.ok?"#35e0a3":"#ff6b86"}">${r.ok?"PASSED\n\n":"FAILED\n\n"}${esc(r.output)}</div>`})}};
+$("#barX").onclick=()=>$("#bar").classList.remove("show");
+$("#barGo").onclick=async()=>{$("#bar").classList.remove("show");const r=await api("/api/server",{action:"restart"});toast(r.message);await load();render()};
+load().then(render).catch(e=>{$("#main").innerHTML=`<div class="card"><h3>Cannot reach the Control Center</h3><p class="sub">${esc(e.message)}. Is control.py still running?</p></div>`});
+</script></body></html>
