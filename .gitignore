@@ -1,6 +1,0 @@
-venv/
-data/app.db
-data/app.db-*
-data/outbox/
-__pycache__/
-.DS_Store
