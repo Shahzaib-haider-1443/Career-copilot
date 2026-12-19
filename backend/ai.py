@@ -9,14 +9,15 @@ import settings
 from agents import extract_skills_ai
 from auth import user
 from db import db
-from skills import SKILLS
+from skills import SKILL_CATALOG
 
 router = APIRouter(prefix="/api", tags=["ai"])
 
 
 @router.get("/skills")
 def skills():
-    return SKILLS
+    """The skill catalog grouped by category, for suggestion UIs (e.g. the Profile page)."""
+    return SKILL_CATALOG
 
 
 @router.get("/ai/status")

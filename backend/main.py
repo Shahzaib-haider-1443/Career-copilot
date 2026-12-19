@@ -11,6 +11,8 @@ One file per module:
   admin.py         Admin Control Panel
   ai.py            shared AI status + skill-extraction endpoints
   settings.py      live, editable AI/API settings (mode, model, Ollama host)
+  live_jobs.py     live job postings fetched from a free public job-board API,
+                   cached in SQLite, with an offline fallback to data/jobs.json
   skills.py / agents.py / llm.py  shared AI layer
   config.py / db.py               shared paths, constants, SQLite
 This file only creates the app, includes each module's router, and serves the frontend.

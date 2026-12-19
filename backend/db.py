@@ -41,5 +41,13 @@ def init_db():
     CREATE TABLE IF NOT EXISTS fees(
         application_id INTEGER PRIMARY KEY, amount REAL, status TEXT, created REAL
     );
+    CREATE TABLE IF NOT EXISTS jobs_cache(
+        id INTEGER PRIMARY KEY, source_id TEXT UNIQUE, title TEXT, company TEXT, location TEXT,
+        description TEXT, skills TEXT, apply_link TEXT, posted TEXT, last_seen REAL, source_name TEXT
+    );
+    CREATE TABLE IF NOT EXISTS jobs_fetch_meta(
+        id INTEGER PRIMARY KEY CHECK(id=1), last_fetch_at REAL, last_fetch_ok INTEGER,
+        last_error TEXT, source TEXT, sources_detail TEXT
+    );
     """)
     con.close()
