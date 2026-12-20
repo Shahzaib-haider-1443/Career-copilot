@@ -6,7 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 
 from auth import user
-from config import JOB_BY_ID
+from live_jobs import get_job_by_id
 from skills import group_skills
 from user_profile import Profile, all_user_skills, load_profile
 
@@ -53,7 +53,7 @@ def cv(job_id: Optional[int] = None, u=Depends(user)):
     p = load_profile(u["id"])
     if not p.full_name:
         raise HTTPException(400, "Fill in your details first")
-    job = JOB_BY_ID.get(job_id) if job_id else None
+    job = get_job_by_id(job_id) if job_id else None
     return {"html": build_cv(p, job)}
 
 
