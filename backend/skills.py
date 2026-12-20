@@ -43,3 +43,9 @@ def group_skills(skill_list):
     for s in skill_list:
         groups.setdefault(CATEGORY.get(s, "Other"), []).append(s)
     return groups
+
+
+# The full catalog grouped by category, for suggestion UIs (e.g. the Profile page's
+# "click a skill to add it" list). Built from CATEGORY so it always stays in sync
+# with the skills actually used for extraction and matching.
+SKILL_CATALOG = group_skills(sorted(CATEGORY))

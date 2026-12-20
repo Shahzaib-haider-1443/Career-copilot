@@ -4,7 +4,8 @@ import re
 from fastapi import APIRouter, Depends
 
 from auth import user
-from config import JOBS, QUESTIONS
+from config import QUESTIONS
+from live_jobs import get_jobs
 from skills import CATEGORY
 from user_profile import all_user_skills, load_profile
 
@@ -15,8 +16,9 @@ router = APIRouter(prefix="/api", tags=["roadmap"])
 def roadmap(u=Depends(user)):
     p = load_profile(u["id"])
     mine = set(all_user_skills(p))
+    jobs, meta = get_jobs()
     words = [w for w in re.findall(r"[a-z]+", p.target.lower()) if len(w) > 2]
-    pool = [j for j in JOBS if any(w in j["title"].lower() for w in words)] or JOBS
+    pool = [j for j in jobs if any(w in j["title"].lower() for w in words)] or jobs
     count = {}
     for j in pool:
         for s in j["skills"]:
@@ -28,4 +30,4 @@ def roadmap(u=Depends(user)):
                       "steps": [f"Learn the basics of {s}", f"Build one small project that uses {s}",
                                 "Practise the interview questions below"],
                       "questions": [x["q"] for x in QUESTIONS.get(s, [])]})
-    return {"based_on_jobs": len(pool), "items": items}
+    return {"based_on_jobs": len(pool), "items": items, "jobs_source": meta["source"]}
