@@ -29,6 +29,7 @@ from settings import init_settings
 import admin
 import ai
 import applications
+import assistant
 import auth
 import cv
 import interview
@@ -42,16 +43,22 @@ init_settings()
 app = FastAPI(title="Career Copilot")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-for module in (auth, ai, user_profile, cv, jobs, roadmap, applications, interview, admin):
+for module in (auth, ai, user_profile, cv, jobs, roadmap, applications, interview, admin, assistant):
     app.include_router(module.router)
 
 app.mount("/static", StaticFiles(directory=str(ROOT / "frontend")), name="static")
+# Pages reference their scripts/styles as a plain relative "js/x.js" / "css/x.css",
+# which the browser resolves against the current URL (e.g. "/jobs" -> "/js/x.js"),
+# not against "/static/...". Mount those two folders directly so those paths resolve.
+app.mount("/js", StaticFiles(directory=str(ROOT / "frontend" / "js")), name="js")
+app.mount("/css", StaticFiles(directory=str(ROOT / "frontend" / "css")), name="css")
+app.mount("/img", StaticFiles(directory=str(ROOT / "frontend" / "img")), name="img")
 
 # Each screen is its own HTML file (frontend/*.html) served at a clean URL.
 PAGES = {
     "/": "index.html",
     "/login": "login.html",
-    "/signup": "signup.html",
+    "/signup": "login.html",   # one page (Stitch's combined Login & Sign Up design), two tabs
     "/dashboard": "dashboard.html",
     "/jobs": "jobs.html",
     "/roadmap": "roadmap.html",
