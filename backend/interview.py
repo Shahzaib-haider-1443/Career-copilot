@@ -7,9 +7,11 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
+import settings
 from auth import user
-from config import JOB_BY_ID, PASS_MARK, QUESTIONS
+from config import QUESTIONS
 from db import db
+from live_jobs import get_job_by_id
 
 router = APIRouter(prefix="/api", tags=["interview"])
 
@@ -44,14 +46,17 @@ def new_interview(n: NewInterview, u=Depends(user)):
         raise HTTPException(404, "Application not found")
     if r["status"] != "interview":
         raise HTTPException(400, "A mock interview starts when the status is 'interview'")
-    job = JOB_BY_ID[r["job_id"]]
+    job = get_job_by_id(r["job_id"])
+    if not job:
+        raise HTTPException(404, "This job listing is no longer available")
     qs = QUESTIONS["general"][:2]
     for s in job["skills"]:
         qs += QUESTIONS.get(s, [])[:1]
     qs = qs[:5]
     cur = con.execute("INSERT INTO interviews(user_id,application_id,questions,created) VALUES(?,?,?,?)",
                       (u["id"], n.application_id, json.dumps(qs), time.time()))
-    return {"interview_id": cur.lastrowid, "questions": [q["q"] for q in qs], "job": job["title"], "pass_mark": PASS_MARK}
+    pass_mark = int(settings.get("pass_mark"))
+    return {"interview_id": cur.lastrowid, "questions": [q["q"] for q in qs], "job": job["title"], "pass_mark": pass_mark}
 
 
 class Submit(BaseModel):
@@ -76,10 +81,11 @@ def submit(iid: int, s: Submit, u=Depends(user)):
         (r["application_id"], iid))]
     best_before = max(prev) if prev else None
     con.execute("UPDATE interviews SET result=?, score=? WHERE id=?", (json.dumps(per), overall, iid))
-    passed = overall >= PASS_MARK
+    pass_mark = int(settings.get("pass_mark"))
+    passed = overall >= pass_mark
     msg = ("You reached the pass mark." if passed else
-           f"Score is below {PASS_MARK}. Practise the tips and take another mock interview.")
-    return {"overall": overall, "passed": passed, "pass_mark": PASS_MARK, "best_before": best_before,
+           f"Score is below {pass_mark}. Practise the tips and take another mock interview.")
+    return {"overall": overall, "passed": passed, "pass_mark": pass_mark, "best_before": best_before,
             "improved": best_before is not None and overall > best_before, "message": msg, "per_question": per}
 
 
