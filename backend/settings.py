@@ -9,6 +9,8 @@ DEFAULTS = {
     "ai_mode": os.environ.get("CC_AI", "auto"),          # auto | rules | ollama
     "ai_model": os.environ.get("CC_MODEL", "qwen3.5:4b"),
     "ollama_host": os.environ.get("CC_OLLAMA_HOST", "http://localhost:11434"),
+    "pass_mark": os.environ.get("CC_PASS_MARK", "70"),   # interview score needed to pass
+    "fee_amount": os.environ.get("CC_FEE_AMOUNT", ""),   # blank = no fixed fee amount yet
 }
 
 

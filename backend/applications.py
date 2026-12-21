@@ -4,10 +4,12 @@ import time
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
+import settings
 from auth import user
-from config import FEE_AMOUNT, JOB_BY_ID, OUTBOX, STATUSES
+from config import OUTBOX, STATUSES
 from cv import build_cv, cv_text
 from db import db
+from live_jobs import get_job_by_id
 from user_profile import load_profile
 
 router = APIRouter(prefix="/api", tags=["applications"])
@@ -23,7 +25,7 @@ def add_history(con, app_id, status):
 
 @router.post("/apply")
 def apply(a: Apply, u=Depends(user)):
-    job = JOB_BY_ID.get(a.job_id)
+    job = get_job_by_id(a.job_id)
     if not job:
         raise HTTPException(404, "Job not found")
     p = load_profile(u["id"])
@@ -56,7 +58,7 @@ def applications(u=Depends(user)):
     rows = con.execute("SELECT * FROM applications WHERE user_id=? ORDER BY id DESC", (u["id"],)).fetchall()
     out = []
     for r in rows:
-        j = JOB_BY_ID[r["job_id"]]
+        j = get_job_by_id(r["job_id"]) or {"title": "(listing no longer available)", "company": "", "apply_link": ""}
         hist = [dict(h) for h in con.execute(
             "SELECT status,at FROM status_history WHERE application_id=? ORDER BY id", (r["id"],))]
         out.append({"id": r["id"], "job_id": r["job_id"], "title": j["title"], "company": j["company"],
@@ -81,8 +83,10 @@ def set_status(app_id: int, s: StatusIn, u=Depends(user)):
     add_history(con, app_id, s.status)
     fee = None
     if s.status == "hired":  # the fee record exists only after the user is hired
+        fee_amount = settings.get("fee_amount")
+        fee_amount = float(fee_amount) if fee_amount else None
         con.execute("INSERT OR IGNORE INTO fees(application_id,amount,status,created) VALUES(?,?,?,?)",
-                    (app_id, FEE_AMOUNT, "due", time.time()))
+                    (app_id, fee_amount, "due", time.time()))
         fee = "Fee record created (due now that you are hired)"
     return {"status": s.status, "fee": fee}
 
